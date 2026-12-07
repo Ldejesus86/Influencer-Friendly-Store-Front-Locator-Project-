@@ -1,0 +1,20 @@
+
+
+const constructorMethod = (app) => {
+    app.get('/', (req,res) => {
+        //registering homepage GET route
+        return res.render('home', {
+            title: 'Social Experiment'
+            //renders the homepage template with supplied data
+        }); 
+    }); 
+
+    app.use((req,res) => {
+        //registering fallback middleware for unmatched requests
+        return res.status(404).send('Page Not Found');
+    });
+
+};
+
+export default constructorMethod; 
+//making configuration function available to app.js
