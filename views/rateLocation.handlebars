@@ -1,0 +1,13 @@
+<link rel="stylesheet" href="/public/css/ratings.css">
+<main>
+    <h1>Rate {{locationName}}</h1>
+ 
+    {{#if saved}}
+        <p class="rating-success" role="status">Your rating was saved.</p>
+    {{/if}}
+ 
+    {{> ratingSummary}}
+    {{> ratingForm}}
+</main>
+<script src="/public/js/ratingForm.js"></script>
+ 

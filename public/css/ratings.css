@@ -1,0 +1,41 @@
+.rating-summary,
+.rating-form-section {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+}
+ 
+.rating-summary dt {
+    font-weight: bold;
+    margin-top: 10px;
+}
+ 
+.rating-summary dd {
+    margin-left: 0;
+}
+ 
+.rating-form-section fieldset {
+    border: 1px solid #dddddd;
+    margin-bottom: 12px;
+}
+ 
+.rating-form-section label {
+    margin-right: 12px;
+}
+ 
+.restrictions label {
+    display: block;
+}
+ 
+.rating-error {
+    color: #a40000;
+    font-weight: bold;
+}
+ 
+.rating-success {
+    color: #1d6b2c;
+    font-weight: bold;
+}
+ 
