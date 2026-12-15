@@ -53,6 +53,11 @@ app.use(
     })
 ); 
 
+// Makes the loggedin user available in every Handlebars template
+app.use((req, res, next) => {
+    res.locals.user = req.session.user || null;
+    next();
+});
 
 configRoutes(app); 
 
