@@ -4,7 +4,7 @@ import { engine } from 'express-handlebars';
 import session from 'express-session'; 
 import configRoutes from './routes/index.js'; 
 import { createRatingIndexes } from './data/ratings.js';
-import createUserIndexes from ./data/users.js
+import { createUserIndexes } from './data/users.js';
 
 const app = express(); 
 
