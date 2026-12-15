@@ -174,4 +174,55 @@ export const checkRatingInput = (input) => {
  
     return clean;
 };
- 
+export const ACCOUNT_ROLES = ['general', 'creator', 'business', 'admin'];
+
+export const checkEmail = (email, varName = 'Email') => {
+    email = checkString(email, varName).toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw `${varName} is not a valid email address`;
+    return email;
+};
+
+export const checkPassword = (password, varName = 'Password') => {
+    if(typeof password !== 'string' || password.length === 0) throw `${varName} must be provided`;
+    if(/\s/.test(password)) throw `${varName} cannot contain spaces`;
+    if(password.length < 8) throw `${varName} must be at least 8 characters long`;
+    if(!/[A-Z]/.test(password) || !/[0-9]/.test(password) || !/[^A-Za-z0-9]/.test(password)) {
+        throw `${varName} must contain at least one uppercase letter, one number, and one special character`;
+    }
+    return password;
+};
+
+export const checkUrl = (url, varName = 'URL') => {
+    url = checkString(url, varName);
+    try {
+        const parsed = new URL(url);
+        if(!['http:', 'https:'].includes(parsed.protocol)) throw 'invalid';
+        return parsed.href;
+    } catch {
+        throw `${varName} must be a valid http:// or https:// URL`;
+    }
+};
+
+export const checkZipCode = (zip, varName = 'ZIP code') => {
+    zip = checkString(zip, varName);
+    if(!/^\d{5}$/.test(zip)) throw `${varName} must be a 5-digit number`;
+    return zip;
+};
+
+export const checkCoordinates = (lng, lat) => {
+    const lon = Number(lng);
+    const la = Number(lat);
+    if(Number.isNaN(lon) || Number.isNaN(la)) throw 'Longitude and latitude must be valid numbers';
+    if(lon < -180 || lon > 180 || la < -90 || la > 90) throw 'Coordinates are out of bounds';
+    return [lon, la]; // GeoJSON order: [longitude, latitude]
+};
+
+// Used by the 3-layer location deduplication pipeline
+export const normalizeBusinessName = (name) => {
+    return checkString(name, 'Business name')
+        .toLowerCase()
+        .replace(/[^\w\s]/g, ' ')
+        .replace(/\b(nyc|cafe|coffee|shop|llc|inc|co|the)\b/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+}; 
