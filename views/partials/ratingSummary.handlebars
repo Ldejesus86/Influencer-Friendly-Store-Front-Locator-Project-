@@ -1,0 +1,54 @@
+<section class="rating-summary" aria-labelledby="rating-summary-heading">
+    <h2 id="rating-summary-heading">Creator ratings</h2>
+    <p>{{summary.totalRatings}} people have rated this location.</p>
+ 
+    <dl>
+        {{#each summary.stars}}
+            <dt>{{label}}</dt>
+            <dd>{{text}}</dd>
+        {{/each}}
+ 
+        {{#each summary.friendliness}}
+            <dt>{{label}}</dt>
+            <dd>
+                {{text}}
+                {{#if breakdown}}
+                    <ul class="rating-breakdown">
+                        {{#each breakdown}}
+                            <li>{{response}}: {{percent}}% ({{count}})</li>
+                        {{/each}}
+                    </ul>
+                {{/if}}
+                {{#if restrictions.length}}
+                    <p>Reported restrictions:</p>
+                    <ul>
+                        {{#each restrictions}}
+                            <li>{{restriction}} ({{count}})</li>
+                        {{/each}}
+                    </ul>
+                {{/if}}
+                {{#if notes.length}}
+                    <p>Notes from visitors:</p>
+                    <ul>
+                        {{#each notes}}
+                            <li>{{this}}</li>
+                        {{/each}}
+                    </ul>
+                {{/if}}
+            </dd>
+        {{/each}}
+ 
+        <dt>Crowd level</dt>
+        <dd>
+            {{summary.crowd.text}}
+            {{#if summary.crowd.byTimeSlot}}
+                <ul>
+                    {{#each summary.crowd.byTimeSlot}}
+                        <li>{{timeSlot}}: {{text}}</li>
+                    {{/each}}
+                </ul>
+            {{/if}}
+        </dd>
+    </dl>
+</section>
+ 

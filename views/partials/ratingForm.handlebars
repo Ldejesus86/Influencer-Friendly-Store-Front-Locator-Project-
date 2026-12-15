@@ -1,0 +1,73 @@
+<section class="rating-form-section" aria-labelledby="rating-form-heading">
+    <h2 id="rating-form-heading">{{#if hasExistingRating}}Edit your rating{{else}}Add your rating{{/if}}</h2>
+    <p>Rate only what you noticed. Everything is optional, but you need to rate at least one thing.</p>
+ 
+    <p id="rating-error" class="rating-error" role="alert" {{#unless error}}hidden{{/unless}}>{{error}}</p>
+ 
+    <form id="rating-form" method="POST" action="/locations/{{locationId}}/rating" novalidate>
+ 
+        {{#each form.stars}}
+            <fieldset class="star-field">
+                <legend>{{label}}</legend>
+                <label><input type="radio" name="{{field}}" value="" {{#if notRated}}checked{{/if}}> Not rated</label>
+                {{#each options}}
+                    <label><input type="radio" name="{{../field}}" value="{{value}}" {{#if checked}}checked{{/if}}> {{value}}</label>
+                {{/each}}
+            </fieldset>
+        {{/each}}
+ 
+        {{#each form.friendliness}}
+            <fieldset class="friendliness-field" data-field="{{field}}">
+                <legend>{{label}}?</legend>
+                <label><input type="radio" name="{{field}}[response]" value="" {{#if notAnswered}}checked{{/if}}> Not answered</label>
+                {{#each responses}}
+                    <label><input type="radio" name="{{../field}}[response]" value="{{value}}" {{#if checked}}checked{{/if}}> {{value}}</label>
+                {{/each}}
+ 
+                <div class="restrictions">
+                    <p>Which restrictions apply?</p>
+                    {{#each restrictions}}
+                        <label><input type="checkbox" name="{{../field}}[restrictions][]" value="{{value}}" {{#if checked}}checked{{/if}}> {{value}}</label>
+                    {{/each}}
+                    <label for="{{field}}-note">Note (required if you pick Other)</label>
+                    <input type="text" id="{{field}}-note" name="{{field}}[note]" maxlength="200" value="{{note}}">
+                </div>
+            </fieldset>
+        {{/each}}
+ 
+        <fieldset class="crowd-field">
+            <legend>Crowd level</legend>
+            <label><input type="radio" name="crowdLevel[response]" value="" {{#if form.crowd.notAnswered}}checked{{/if}}> Not answered</label>
+            {{#each form.crowd.levels}}
+                <label><input type="radio" name="crowdLevel[response]" value="{{value}}" {{#if checked}}checked{{/if}}> {{label}}</label>
+            {{/each}}
+ 
+            <div class="visit-time">
+                <label for="visitTimeSlot">When did you visit?</label>
+                <select id="visitTimeSlot" name="crowdLevel[visitTimeSlot]">
+                    <option value="">Choose a time</option>
+                    {{#each form.crowd.slots}}
+                        <option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>
+                    {{/each}}
+                </select>
+ 
+                <label for="visitDayOfWeek">Day of the week</label>
+                <select id="visitDayOfWeek" name="crowdLevel[visitDayOfWeek]">
+                    <option value="">Choose a day</option>
+                    {{#each form.crowd.days}}
+                        <option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>
+                    {{/each}}
+                </select>
+            </div>
+        </fieldset>
+ 
+        <button type="submit">Save rating</button>
+    </form>
+ 
+    {{#if hasExistingRating}}
+        <form method="POST" action="/locations/{{locationId}}/rating/delete">
+            <button type="submit" class="delete-rating">Delete my rating</button>
+        </form>
+    {{/if}}
+</section>
+ 
