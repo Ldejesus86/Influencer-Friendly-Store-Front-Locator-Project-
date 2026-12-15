@@ -3,6 +3,7 @@ import 'dotenv/config'; //loading enviornment variables from .env
 import { engine } from 'express-handlebars'; 
 import session from 'express-session'; 
 import configRoutes from './routes/index.js'; 
+import { createRatingIndexes } from './data/ratings.js';
 
 const app = express(); 
 
@@ -55,6 +56,7 @@ app.use(
 
 configRoutes(app); 
 
+await createRatingIndexes();
 
 app.listen(PORT, () => {
     console.log('Server is running'); 
