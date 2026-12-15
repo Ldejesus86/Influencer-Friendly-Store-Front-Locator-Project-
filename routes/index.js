@@ -1,4 +1,4 @@
-
+import ratingRoutes from './ratings.js';
 
 const constructorMethod = (app) => {
     app.get('/', (req,res) => {
@@ -6,9 +6,11 @@ const constructorMethod = (app) => {
         return res.render('home', {
             title: 'Social Experiment'
             //renders the homepage template with supplied data
-        }); 
+        });
     }); 
 
+    app.use('/locations', ratingRoutes);
+    
     app.use((req,res) => {
         //registering fallback middleware for unmatched requests
         return res.status(404).send('Page Not Found');
