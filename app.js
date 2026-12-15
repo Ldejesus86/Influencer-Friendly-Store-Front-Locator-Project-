@@ -4,6 +4,7 @@ import { engine } from 'express-handlebars';
 import session from 'express-session'; 
 import configRoutes from './routes/index.js'; 
 import { createRatingIndexes } from './data/ratings.js';
+import createUserIndexes from ./data/users.js
 
 const app = express(); 
 
@@ -61,6 +62,7 @@ app.use((req, res, next) => {
 
 configRoutes(app); 
 
+await createUserIndexes();
 await createRatingIndexes();
 
 app.listen(PORT, () => {
