@@ -17,7 +17,8 @@ const constructorMethod = (app) => {
         //registering fallback middleware for unmatched requests
         return res.status(404).send('Page Not Found');
     });
-
+    app.use('/locations', locationRoutes);
+    app.use('/locations', ratingRoutes);
 };
 
 export default constructorMethod;
