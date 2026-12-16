@@ -131,7 +131,8 @@ router.get('/profile', requireAuthentication, async (req, res) => {
 
         return res.render('profile', {
             title: 'My Profile',
-            profile: user
+            profile: user,
+            isBusiness: user.role === 'business'
         });
     } catch (e) {
         if (e === 'User not found') {

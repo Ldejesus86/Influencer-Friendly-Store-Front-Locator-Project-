@@ -38,6 +38,16 @@
     </dl>
 </section>
 
+{{#if isBusiness}}
+    <section>
+        <h2>Business Management</h2>
+
+        <p>
+            <a href="/business/dashboard">Manage Business Account</a>
+        </p>
+    </section>
+{{/if}}
+
 <form action="/logout" method="POST">
     <button type="submit">Log Out</button>
 </form>

@@ -6,6 +6,9 @@ import configRoutes from './routes/index.js';
 import { createRatingIndexes } from './data/ratings.js';
 import { createUserIndexes } from './data/users.js';
 import { createAdminIndexes } from './data/administrators.js';
+import { createBusinessAccountIndexes } from './data/businessAccounts.js';
+import { createBusinessClaimIndexes } from './data/businessClaims.js';
+
 
 const app = express();
 
@@ -66,6 +69,8 @@ configRoutes(app);
 await createUserIndexes();
 await createRatingIndexes();
 await createAdminIndexes();
+await createBusinessAccountIndexes();
+await createBusinessClaimIndexes();
 
 app.listen(PORT, () => {
     console.log('Server is running');

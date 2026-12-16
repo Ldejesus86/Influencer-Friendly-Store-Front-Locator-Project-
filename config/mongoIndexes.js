@@ -33,7 +33,7 @@ export async function ensureIndexes() {
   await Promise.all([
     // Unique login emails across account tiers
     userCol.createIndex({ email: 1 }, { unique: true }),
-    bizCol.createIndex({ email: 1 }, { unique: true }),
+    bizCol.createIndex({ userId: 1 }, { unique: true }),
     adminCol.createIndex({ email: 1 }, { unique: true }),
 
     // Roughly 50m radius check + map queries

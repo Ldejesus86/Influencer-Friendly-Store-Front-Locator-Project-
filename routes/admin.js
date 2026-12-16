@@ -1,6 +1,14 @@
 import { Router } from 'express';
 import { loginAdmin } from '../data/administrators.js';
 import { requireAdmin } from '../middleware/middleware.js';
+import {
+    getPendingBusinessAccounts,
+    reviewBusinessAccount
+} from '../data/businessAccounts.js';
+import {
+    getPendingBusinessClaims,
+    reviewBusinessClaim
+} from '../data/businessClaims.js';
 
 const router = Router();
 
@@ -75,5 +83,95 @@ router.post('/logout', requireAdmin, (req, res) => {
         return res.redirect('/admin/login');
     });
 });
+
+router.get('/business-accounts', requireAdmin, async (req, res) => {
+    try {
+        const accounts = await getPendingBusinessAccounts();
+
+        return res.render('adminBusinessAccounts', {
+            title: 'Business Account Verification',
+            accounts
+        });
+
+    } catch (e) {
+        return res.status(500).send(
+            'Unable to retrieve pending business accounts'
+        );
+    }
+});
+
+router.post('/business-accounts/:businessAccountId/review', requireAdmin, async (req, res) => {
+    const { businessAccountId } = req.params;
+    const { verificationStatus } = req.body || {};
+
+    try {
+        await reviewBusinessAccount(
+            businessAccountId,
+            verificationStatus
+        );
+
+        return res.redirect('/admin/business-accounts');
+
+    } catch (e) {
+        return res.status(typeof e === 'string' ? 400 : 500)
+            .send(
+                typeof e === 'string'
+                    ? e
+                    : 'Unable to review business account'
+            );
+    }
+});
+
+router.get('/business-claims', requireAdmin, async (req, res) => {
+    try {
+        const claims = await getPendingBusinessClaims();
+
+        return res.render('adminBusinessClaims', {
+            title: 'Business Ownership Claim Review',
+            claims
+        });
+
+    } catch (e) {
+        console.error(e);
+
+        return res.status(500).send(
+            'Unable to retrieve pending business ownership claims'
+        );
+    }
+});
+
+router.post(
+    '/business-claims/:businessClaimId/review',
+    requireAdmin,
+    async (req, res) => {
+        try {
+            const { businessClaimId } = req.params;
+            const { claimStatus, reviewNotes } = req.body;
+
+            const notes = typeof reviewNotes === 'string' &&
+                reviewNotes.trim() === ''
+                ? null
+                : reviewNotes;
+
+            await reviewBusinessClaim(
+                businessClaimId,
+                res.locals.admin._id,
+                claimStatus,
+                notes
+            );
+
+            return res.redirect('/admin/business-claims');
+
+        } catch (e) {
+            const status = typeof e === 'string' ? 400 : 500;
+
+            return res.status(status).send(
+                typeof e === 'string'
+                    ? e
+                    : 'Unable to review business ownership claim'
+            );
+        }
+    }
+);
 
 export default router;

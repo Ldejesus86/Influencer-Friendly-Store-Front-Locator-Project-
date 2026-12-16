@@ -1,6 +1,7 @@
 import ratingRoutes from './ratings.js';
 import authRoutes from './auth.js';
 import adminRoutes from './admin.js';
+import businessRoutes from './business.js';
 
 const constructorMethod = (app) => {
     app.get('/', (req,res) => {
@@ -14,6 +15,7 @@ const constructorMethod = (app) => {
     app.use('/locations', ratingRoutes);
     app.use('/', authRoutes);
     app.use('/admin', adminRoutes);
+    app.use('/business', businessRoutes);
 
     app.use((req,res) => {
         //registering fallback middleware for unmatched requests
