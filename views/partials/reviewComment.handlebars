@@ -1,0 +1,38 @@
+<li id="comment-{{id}}">
+    {{#if isActive}}
+        <p><strong>{{#if username}}{{username}}{{else}}Community member{{/if}}</strong>{{#if verifiedOwner}} (Verified owner){{/if}} {{body}}</p>
+        {{#if canEdit}}
+            <details>
+                <summary>Edit comment</summary>
+                <form action="{{action}}/{{id}}/edit" method="post">
+                    <label for="edit-comment-{{id}}">Your comment</label>
+                    <textarea id="edit-comment-{{id}}" name="body" required maxlength="500">{{body}}</textarea>
+                    <button type="submit">Save comment</button>
+                </form>
+            </details>
+            <form action="{{action}}/{{id}}/delete" method="post">
+                <button type="submit">Remove comment</button>
+            </form>
+        {{/if}}
+        {{#if @root.user}}
+            <details>
+                <summary>Reply</summary>
+                <form action="{{action}}" method="post">
+                    <input type="hidden" name="parentCommentId" value="{{id}}">
+                    <label for="reply-{{id}}">Your reply</label>
+                    <textarea id="reply-{{id}}" name="body" required maxlength="500" rows="2"></textarea>
+                    <button type="submit">Post reply</button>
+                </form>
+            </details>
+        {{/if}}
+    {{else}}
+        <p>Comment removed.</p>
+    {{/if}}
+    {{#if replies}}
+        <ul>
+            {{#each replies}}
+                {{> reviewComment}}
+            {{/each}}
+        </ul>
+    {{/if}}
+</li>
