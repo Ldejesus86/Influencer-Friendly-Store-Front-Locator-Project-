@@ -71,3 +71,12 @@ export const removeReview = async (locationId, userId) => {
         isActive: true
     }, { $set: { isActive: false, updatedAt: new Date() } });
 };
+
+export const getActiveReview = async (locationId, reviewId) => {
+    const reviewCollection = await reviews();
+    return reviewCollection.findOne({
+        _id: new ObjectId(checkId(reviewId, 'Review id')),
+        locationId: new ObjectId(checkId(locationId, 'Location id')),
+        isActive: true
+    }, { projection: { locationId: 1 } });
+};
