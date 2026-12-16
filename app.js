@@ -4,6 +4,15 @@ import { engine } from 'express-handlebars';
 import session from 'express-session';
 import configRoutes from './routes/index.js';
 import { ensureIndexes } from './config/mongoIndexes.js';
+import { createRatingIndexes } from './data/ratings.js';
+import { createTrendingIndexes } from './data/trendingIndexes.js';
+import { startScoreRefreshJob } from './jobs/scoreRefreshJob.js';
+import trendingPageRoutes from './routes/trendingPage.js';
+import devTrendingRoutes from './routes/devTrending.js';
+import { createUserIndexes } from './data/users.js';
+import { createReviewIndexes } from './data/reviews.js';
+import { createReviewCommentIndexes } from './data/reviewComments.js';
+import { createReviewLikeIndexes } from './data/reviewLikes.js';
 
 const app = express();
 
@@ -36,7 +45,7 @@ app.use(
     session({
         name: 'SocialExperimentAuthState',
         //custom name for session ID cookie
-        secret: process.env.SESSION_SECRET,
+        secret: process.env.SESSION_SECRET || 'dev_secret_key',
         //signs the session ID cookie using our enviornment variable
         resave: false,
         //avoids unnecessarily saving unchanged sessions
@@ -59,14 +68,23 @@ app.use((req, res, next) => {
     next();
 });
 
-configRoutes(app);
+app.use('/trending', trendingPageRoutes);
+app.use('/dev-trending', devTrendingRoutes);
+configRoutes(app); 
 
 await ensureIndexes();
+await createUserIndexes();
+await createRatingIndexes();
+await createReviewIndexes();
+await createReviewCommentIndexes();
+await createReviewLikeIndexes();
+await createTrendingIndexes();
 
 app.listen(PORT, () => {
     console.log('Server is running');
     console.log(`Application available at http://localhost:${PORT}`);
-});
+    startScoreRefreshJob();
+}); 
 
 
 
