@@ -7,7 +7,7 @@ import { createRatingIndexes } from './data/ratings.js';
 import discoveryRoutes from './routes/discovery.js';
 import { createTrendingIndexes } from './data/trendingIndexes.js';
 import { startScoreRefreshJob } from './jobs/scoreRefreshJob.js';
-import createUserIndexes from ./data/users.js
+import { createUserIndexes } from './data/users.js';
 
 const app = express(); 
 
@@ -40,7 +40,7 @@ app.use(
     session({
         name: 'SocialExperimentAuthState', 
         //custom name for session ID cookie
-        secret: process.env.SESSION_SECRET,
+        secret: process.env.SESSION_SECRET || 'dev_secret_key',
         //signs the session ID cookie using our enviornment variable
         resave: false,
         //avoids unnecessarily saving unchanged sessions
