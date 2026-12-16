@@ -12,7 +12,7 @@ const router = Router();
  
 router.get('/', (req, res) => {
     //same shape the real login should use
-    req.session.user = { _id: TEST_USER_ID, username: 'testuser', role: 'General' };
+    req.session.user = { _id: TEST_USER_ID, username: 'testuser', role: 'general' };
     return res.redirect(`/locations/${TEST_LOCATION_ID}/rating`);
 });
  
