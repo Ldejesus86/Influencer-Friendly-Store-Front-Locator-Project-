@@ -5,6 +5,7 @@ import session from 'express-session';
 import configRoutes from './routes/index.js'; 
 import { createRatingIndexes } from './data/ratings.js';
 import { createUserIndexes } from './data/users.js';
+import { createReviewIndexes } from './data/reviews.js';
 
 const app = express(); 
 
@@ -64,6 +65,7 @@ configRoutes(app);
 
 await createUserIndexes();
 await createRatingIndexes();
+await createReviewIndexes();
 
 app.listen(PORT, () => {
     console.log('Server is running'); 
