@@ -1,0 +1,138 @@
+<h1>{{title}}</h1>
+
+{{#if error}}
+    <p class="error" role="alert">{{error}}</p>
+{{/if}}
+
+<form action="/business/locations/{{location._id}}/edit" method="POST">
+
+    <fieldset>
+        <legend>General Information</legend>
+
+        <label for="name">Location Name</label>
+        <input type="text" id="name" name="name"
+            value="{{formData.name}}" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description"
+            required>{{formData.description}}</textarea>
+
+        <label for="category">Category</label>
+        <input type="text" id="category" name="category"
+            value="{{formData.category}}" required>
+
+        <label for="contentCategories">Content Categories (comma-separated)</label>
+        <input type="text" id="contentCategories" name="contentCategories"
+            value="{{formData.contentCategories}}">
+
+        <label for="neighborhood">Neighborhood</label>
+        <input type="text" id="neighborhood" name="neighborhood"
+            value="{{formData.neighborhood}}" required>
+    </fieldset>
+
+    <fieldset>
+        <legend>Address</legend>
+
+        <label for="street">Street Address</label>
+        <input type="text" id="street" name="address[street]"
+            value="{{formData.address.street}}">
+
+        <label for="unit">Unit</label>
+        <input type="text" id="unit" name="address[unit]"
+            value="{{formData.address.unit}}">
+
+        <label for="city">City</label>
+        <input type="text" id="city" name="address[city]"
+            value="{{formData.address.city}}" required>
+
+        <label for="state">State (two-letter abbreviation)</label>
+        <input type="text" id="state" name="address[state]"
+            value="{{formData.address.state}}" maxlength="2" required>
+
+        <label for="zipCode">ZIP Code</label>
+        <input type="text" id="zipCode" name="address[zipCode]"
+            value="{{formData.address.zipCode}}" pattern="[0-9]{5}">
+
+        <label for="landmark">Landmark or Street Intersection</label>
+        <input type="text" id="landmark"
+            name="address[landmarkOrStreetIntersection]"
+            value="{{formData.address.landmarkOrStreetIntersection}}">
+
+        <p>Provide either a street address or a landmark/intersection.</p>
+    </fieldset>
+
+    <fieldset>
+        <legend>Coordinates</legend>
+
+        <label for="latitude">Latitude</label>
+        <input type="number" id="latitude" name="coordinates[latitude]"
+            value="{{formData.coordinates.latitude}}"
+            min="-90" max="90" step="any" required>
+
+        <label for="longitude">Longitude</label>
+        <input type="number" id="longitude" name="coordinates[longitude]"
+            value="{{formData.coordinates.longitude}}"
+            min="-180" max="180" step="any" required>
+    </fieldset>
+
+    <fieldset>
+        <legend>Creator-Friendly Information</legend>
+
+        <label for="creatorFriendlyAttributes">
+            Creator-Friendly Attributes (comma-separated)
+        </label>
+        <input type="text" id="creatorFriendlyAttributes"
+            name="creatorFriendlyAttributes"
+            value="{{formData.creatorFriendlyAttributes}}">
+
+        <label for="photos">Photo References (one per line)</label>
+        <textarea id="photos" name="photos">{{formData.photos}}</textarea>
+
+        <label for="photoPolicy">Photography Policy</label>
+        <textarea id="photoPolicy" name="photoPolicy"
+            required>{{formData.photoPolicy}}</textarea>
+
+        <label for="videoPolicy">Video Policy</label>
+        <textarea id="videoPolicy" name="videoPolicy"
+            required>{{formData.videoPolicy}}</textarea>
+    </fieldset>
+
+    <fieldset>
+        <legend>Operating Hours</legend>
+
+        <label for="monday">Monday</label>
+        <input type="text" id="monday" name="operatingHours[monday]"
+            value="{{formData.operatingHours.monday}}" required>
+
+        <label for="tuesday">Tuesday</label>
+        <input type="text" id="tuesday" name="operatingHours[tuesday]"
+            value="{{formData.operatingHours.tuesday}}" required>
+
+        <label for="wednesday">Wednesday</label>
+        <input type="text" id="wednesday" name="operatingHours[wednesday]"
+            value="{{formData.operatingHours.wednesday}}" required>
+
+        <label for="thursday">Thursday</label>
+        <input type="text" id="thursday" name="operatingHours[thursday]"
+            value="{{formData.operatingHours.thursday}}" required>
+
+        <label for="friday">Friday</label>
+        <input type="text" id="friday" name="operatingHours[friday]"
+            value="{{formData.operatingHours.friday}}" required>
+
+        <label for="saturday">Saturday</label>
+        <input type="text" id="saturday" name="operatingHours[saturday]"
+            value="{{formData.operatingHours.saturday}}" required>
+
+        <label for="sunday">Sunday</label>
+        <input type="text" id="sunday" name="operatingHours[sunday]"
+            value="{{formData.operatingHours.sunday}}" required>
+
+        <p>Example: 09:00-17:00, Closed, or Unknown.</p>
+    </fieldset>
+
+    <button type="submit">Save Location Changes</button>
+
+</form>
+
+<p><a href="/business/locations">Return to Managed Locations</a></p>

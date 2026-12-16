@@ -9,6 +9,10 @@ import {
     getPendingBusinessClaims,
     reviewBusinessClaim
 } from '../data/businessClaims.js';
+import {
+    getPendingLocations,
+    reviewLocation
+} from '../data/locations.js';
 
 const router = Router();
 
@@ -173,5 +177,41 @@ router.post(
         }
     }
 );
+
+router.get('/locations', requireAdmin, async (req, res) => {
+    try {
+        const locations = await getPendingLocations();
+
+        return res.render('adminLocations', {
+            title: 'Location Listing Moderation',
+            locations
+        });
+    } catch (e) {
+        console.error(e);
+
+        return res.status(500).send(
+            'Unable to retrieve pending locations'
+        );
+    }
+});
+
+router.post('/locations/:locationId/review', requireAdmin, async (req, res) => {
+    try {
+        const { locationId } = req.params;
+        const { listingStatus } = req.body;
+
+        await reviewLocation(locationId, listingStatus);
+
+        return res.redirect('/admin/locations');
+    } catch (e) {
+        if (typeof e === 'string') {
+            return res.status(400).send(e);
+        }
+
+        console.error(e);
+
+        return res.status(500).send('Unable to review location');
+    }
+});
 
 export default router;

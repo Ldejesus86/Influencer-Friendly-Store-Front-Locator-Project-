@@ -3,4 +3,19 @@
 <main>
     <h1>{{title}}</h1>
     <p>Welcome to Social Experiment, an influencer-friendly storefront locator.</p>
+
+    <section>
+    <h2>Discover Creator-Friendly Locations</h2>
+
+    <p>
+        Explore locations, discover creator-friendly amenities,
+        and learn about photography and video policies.
+    </p>
+
+    <p><a href="/locations">Explore Locations</a></p>
+
+    {{#if user}}
+        <p><a href="/locations/submit">Submit a Location</a></p>
+    {{/if}}
+</section>
 </main>

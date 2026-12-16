@@ -3,12 +3,7 @@ import 'dotenv/config'; //loading enviornment variables from .env
 import { engine } from 'express-handlebars';
 import session from 'express-session';
 import configRoutes from './routes/index.js';
-import { createRatingIndexes } from './data/ratings.js';
-import { createUserIndexes } from './data/users.js';
-import { createAdminIndexes } from './data/administrators.js';
-import { createBusinessAccountIndexes } from './data/businessAccounts.js';
-import { createBusinessClaimIndexes } from './data/businessClaims.js';
-
+import { ensureIndexes } from './config/mongoIndexes.js';
 
 const app = express();
 
@@ -66,11 +61,7 @@ app.use((req, res, next) => {
 
 configRoutes(app);
 
-await createUserIndexes();
-await createRatingIndexes();
-await createAdminIndexes();
-await createBusinessAccountIndexes();
-await createBusinessClaimIndexes();
+await ensureIndexes();
 
 app.listen(PORT, () => {
     console.log('Server is running');

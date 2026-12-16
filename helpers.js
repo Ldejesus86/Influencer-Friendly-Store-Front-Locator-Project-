@@ -316,12 +316,36 @@ export const checkZipCode = (zip, varName = 'ZIP code') => {
 };
 
 export const checkCoordinates = (lng, lat) => {
-    const lon = Number(lng);
-    const la = Number(lat);
-    if(Number.isNaN(lon) || Number.isNaN(la)) throw 'Longitude and latitude must be valid numbers';
-    if(lon < -180 || lon > 180 || la < -90 || la > 90) throw 'Coordinates are out of bounds';
-    return [lon, la]; // GeoJSON order: [longitude, latitude]
+    if (typeof lng !== 'number' && typeof lng !== 'string') {
+        throw 'Longitude must be a number or numeric string';
+    }
+
+    if (typeof lat !== 'number' && typeof lat !== 'string') {
+        throw 'Latitude must be a number or numeric string';
+    }
+
+    if (typeof lng === 'string') {
+        lng = checkString(lng, 'Longitude');
+    }
+
+    if (typeof lat === 'string') {
+        lat = checkString(lat, 'Latitude');
+    }
+
+    const longitude = Number(lng);
+    const latitude = Number(lat);
+
+    if (!Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+        throw 'Longitude must be between -180 and 180';
+    }
+
+    if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90) {
+        throw 'Latitude must be between -90 and 90';
+    }
+
+    return [longitude, latitude];
 };
+
 
 // Used by the 3-layer location deduplication pipeline
 export const normalizeBusinessName = (name) => {
@@ -331,4 +355,102 @@ export const normalizeBusinessName = (name) => {
         .replace(/\b(nyc|cafe|coffee|shop|llc|inc|co|the)\b/g, '')
         .replace(/\s+/g, ' ')
         .trim();
+};
+
+export const normalizeAddress = (address) => {
+    if (!address || typeof address !== 'object' || Array.isArray(address)) {
+        throw 'Address must be an object';
+    }
+
+    return [
+        address.street,
+        address.unit,
+        address.city,
+        address.state,
+        address.zipCode,
+        address.landmarkOrStreetIntersection
+    ]
+        .filter((value) => typeof value === 'string' && value.trim() !== '')
+        .join(' ')
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+};
+
+export const checkAddress = (address) => {
+    if (!address || typeof address !== 'object' || Array.isArray(address)) {
+        throw 'Address must be an object';
+    }
+
+    const optionalString = (value, fieldName) => {
+        if (value === undefined || value === null) return null;
+        if (typeof value === 'string' && value.trim() === '') return null;
+
+        return checkString(value, fieldName);
+    };
+
+    const street = optionalString(address.street, 'Street');
+    const unit = optionalString(address.unit, 'Unit');
+    const city = checkCity(address.city);
+    const state = checkState(address.state);
+
+    let zipCode = optionalString(address.zipCode, 'ZIP code');
+
+    if (zipCode !== null) {
+        zipCode = checkZipCode(zipCode);
+    }
+
+    const landmarkOrStreetIntersection = optionalString(
+        address.landmarkOrStreetIntersection,
+        'Landmark or street intersection'
+    );
+
+    if (street === null && landmarkOrStreetIntersection === null) {
+        throw 'A street address or landmark/street intersection is required';
+    }
+
+    return {
+        street,
+        unit,
+        city,
+        state,
+        zipCode,
+        landmarkOrStreetIntersection
+    };
+};
+
+export const checkStringArray = (values, fieldName) => {
+    if (!Array.isArray(values)) {
+        throw `${fieldName} must be an array`;
+    }
+
+    const validatedValues = values.map((value, index) =>
+        checkString(value, `${fieldName} item ${index + 1}`)
+    );
+
+    return [...new Set(validatedValues)];
+};
+
+export const checkOperatingHours = (operatingHours) => {
+    if (!operatingHours || typeof operatingHours !== 'object' ||
+        Array.isArray(operatingHours)) {
+        throw 'Operating hours must be an object';
+    }
+
+    const days = [
+        'monday', 'tuesday', 'wednesday',
+        'thursday', 'friday', 'saturday', 'sunday'
+    ];
+
+    const validatedHours = {};
+
+    for (const day of days) {
+        validatedHours[day] = checkString(
+            operatingHours[day],
+            `${day} operating hours`
+        );
+    }
+
+    return validatedHours;
 };
