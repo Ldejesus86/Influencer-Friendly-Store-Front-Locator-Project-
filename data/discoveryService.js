@@ -1,5 +1,5 @@
 // Reads the Popular and Trending rankings from locationScores.
-// Used by both the JSON routes (routes/discovery.js) and the web page (routes/trendingPage.js).
+// Used by the web page (routes/trendingPage.js).
 import { locationScores } from '../config/mongoCollections.js';
 
 export const POPULAR_SORT_FIELDS = {

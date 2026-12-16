@@ -111,7 +111,7 @@ const seed = async () => {
 
     if (failures === 0) {
         console.log('\nALL CHECKS PASSED');
-        console.log('Now try http://localhost:3000/api/discovery/popular and /trending (run: npm start).');
+        console.log('Now try /trending (run: npm start).');
         console.log('When you are done: node tasks/seedTrending.js --clean');
     } else {
         console.log(`\n${failures} CHECK(S) FAILED`);

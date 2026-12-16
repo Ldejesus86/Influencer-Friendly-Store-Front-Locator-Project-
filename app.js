@@ -4,7 +4,6 @@ import { engine } from 'express-handlebars';
 import session from 'express-session'; 
 import configRoutes from './routes/index.js'; 
 import { createRatingIndexes } from './data/ratings.js';
-import discoveryRoutes from './routes/discovery.js';
 import { createTrendingIndexes } from './data/trendingIndexes.js';
 import { startScoreRefreshJob } from './jobs/scoreRefreshJob.js';
 import trendingPageRoutes from './routes/trendingPage.js';
@@ -65,7 +64,6 @@ app.use((req, res, next) => {
     next();
 });
 
-app.use('/api/discovery', discoveryRoutes);
 app.use('/trending', trendingPageRoutes);
 app.use('/dev-trending', devTrendingRoutes);
 configRoutes(app); 

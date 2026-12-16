@@ -1,5 +1,5 @@
 // TEMPORARY test tool for trending. Delete this file and its 2 lines in app.js when done.
-// 1. Visit /dev-login, 2. then visit /dev-trending.
+// Visits /dev-trending.
 // The links act as the test user on the test location below, then show the new scores.
 
 import { ObjectId } from 'mongodb';
@@ -10,6 +10,7 @@ import { refreshScores } from '../data/scoreRefreshService.js';
 import { startOfUtcDay } from '../data/scoreMath.js';
 
 const TEST_LOCATION_ID = '64b000000000000000000001';
+const TEST_USER_ID = '650000000000000000000001';
 
 const router = Router();
 
@@ -52,10 +53,10 @@ const showPage = async (res, message) => {
 };
 
 
-// Only for development, and only if logged in with /dev-login
+// Only for development
 router.use((req, res, next) => {
     if (process.env.NODE_ENV === 'production') return res.status(404).send('Not found');
-    if (!req.session || !req.session.user) return res.redirect('/dev-login');
+    req.session.user = { _id: TEST_USER_ID, username: 'testuser', role: 'General' };
     if (!ObjectId.isValid(TEST_LOCATION_ID)) {
         return res.send('Open routes/devTrending.js and paste your real test location id into TEST_LOCATION_ID.');
     }
