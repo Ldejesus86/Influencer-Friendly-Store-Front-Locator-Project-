@@ -1,0 +1,39 @@
+<main>
+    <h1>Reviews for {{locationName}}</h1>
+    <p><a href="{{ratingLink}}">Rate the location's creator-friendly features</a></p>
+
+    {{#if user}}
+        <h2>{{#if ownReview}}Edit your review{{else}}Write a review{{/if}}</h2>
+        {{#if formError}}<p role="alert">{{formError}}</p>{{/if}}
+        <form action="{{action}}" method="post">
+            <label for="review-rating">Overall rating</label>
+            <select id="review-rating" name="rating" required>
+                <option value="">Choose a rating</option>
+                {{#each stars}}
+                    <option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}} out of 5</option>
+                {{/each}}
+            </select>
+            <label for="review-body">Your experience</label>
+            <textarea id="review-body" name="body" required maxlength="2000" rows="5">{{body}}</textarea>
+            <button type="submit">Save review</button>
+        </form>
+        {{#if ownReview}}
+            <form action="{{action}}/delete" method="post">
+                <button type="submit">Remove your review</button>
+            </form>
+        {{/if}}
+    {{else}}
+        <p>Sign in to leave a review.</p>
+    {{/if}}
+
+    <h2>Community reviews</h2>
+    {{#each entries}}
+        <article>
+            <h3>{{#if username}}{{username}}{{else}}Community member{{/if}}</h3>
+            <p>{{rating}} out of 5</p>
+            <p>{{body}}</p>
+        </article>
+    {{else}}
+        <p>No reviews yet.</p>
+    {{/each}}
+</main>
