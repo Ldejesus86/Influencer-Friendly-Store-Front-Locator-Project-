@@ -1,3 +1,4 @@
+import reviewRoutes from './reviews.js';
 import ratingRoutes from './ratings.js';
 import authRoutes from './auth.js';
 import adminRoutes from './admin.js';
@@ -13,6 +14,7 @@ const constructorMethod = (app) => {
         });
     });
 
+    app.use('/locations', reviewRoutes);
     app.use('/locations', ratingRoutes);
     app.use('/locations', locationRoutes);
     app.use('/', authRoutes);
@@ -23,7 +25,6 @@ const constructorMethod = (app) => {
         //registering fallback middleware for unmatched requests
         return res.status(404).send('Page Not Found');
     });
-
 };
 
 export default constructorMethod;
