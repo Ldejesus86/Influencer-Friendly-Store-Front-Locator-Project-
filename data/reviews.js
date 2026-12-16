@@ -1,6 +1,6 @@
 import { ObjectId } from 'mongodb';
 import { locations, reviews } from '../config/mongoCollections.js';
-import { checkId, checkStarRating, checkString } from '../helpers.js';
+import { checkId, checkStarRating, checkString, checkUrl } from '../helpers.js';
 
 const MAX_REVIEW_LENGTH = 2000;
 
@@ -16,7 +16,7 @@ export const getReviewLocation = async (locationId) => {
         _id: new ObjectId(checkId(locationId, 'Location id')),
         // Older seed locations have no status.
         $or: [{ listingStatus: 'Approved' }, { listingStatus: { $exists: false } }]
-    }, { projection: { name: 1 } });
+    }, { projection: { name: 1, primaryBusinessAccountId: 1 } });
 };
 
 // Load the author's username along with each review.
@@ -31,9 +31,24 @@ export const getLocationReviews = async (locationId) => {
             userId: 1,
             body: 1,
             rating: 1,
+            photos: 1,
             username: { $arrayElemAt: ['$author.username', 0] }
         } }
     ]).toArray();
+};
+
+const checkPhotoLinks = (value) => {
+    if (typeof value !== 'string' || value.length > 4000) throw 'Photo links must be text under 4,000 characters';
+    const links = value.split(/\r?\n/).map((link) => link.trim()).filter(Boolean);
+    if (links.length > 4) throw 'Add up to four photo links';
+    const photos = links.map((link) => {
+        const url = new URL(checkUrl(link, 'Photo link'));
+        if (url.protocol !== 'https:' || url.username || url.password) {
+            throw 'Photo links must use HTTPS and cannot contain a username or password';
+        }
+        return url.href;
+    });
+    return [...new Set(photos)];
 };
 
 export const saveReview = async (locationId, userId, input) => {
@@ -42,6 +57,7 @@ export const saveReview = async (locationId, userId, input) => {
     const rating = checkStarRating(input.rating, 'Overall rating');
     if (rating === null) throw 'Choose an overall rating from 1 to 5';
 
+    const photos = input.photoLinks === undefined ? undefined : checkPhotoLinks(input.photoLinks);
     const reviewCollection = await reviews();
     const filter = {
         userId: new ObjectId(checkId(userId, 'User id')),
@@ -50,8 +66,8 @@ export const saveReview = async (locationId, userId, input) => {
     const now = new Date();
     // Keep the original date when someone edits or restores their review.
     const update = {
-        $setOnInsert: { createdAt: now, photos: [] },
-        $set: { body, rating, isActive: true, updatedAt: now }
+        $setOnInsert: { createdAt: now, ...(photos === undefined ? { photos: [] } : {}) },
+        $set: { body, rating, isActive: true, updatedAt: now, ...(photos === undefined ? {} : { photos }) }
     };
     try {
         await reviewCollection.updateOne(filter, update, { upsert: true });
