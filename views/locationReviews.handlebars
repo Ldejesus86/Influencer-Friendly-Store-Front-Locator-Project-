@@ -28,10 +28,45 @@
 
     <h2>Community reviews</h2>
     {{#each entries}}
-        <article>
+        <article id="review-{{id}}">
             <h3>{{#if username}}{{username}}{{else}}Community member{{/if}}</h3>
             <p>{{rating}} out of 5</p>
             <p>{{body}}</p>
+            <p>{{likeCount}} likes</p>
+            {{#if ../user}}
+                <form action="{{../action}}/{{id}}/{{#if likedByViewer}}unlike{{else}}like{{/if}}" method="post">
+                    <button type="submit">{{#if likedByViewer}}Unlike{{else}}Like review{{/if}}</button>
+                </form>
+            {{/if}}
+
+            <h4>Comments</h4>
+            {{#each comments}}
+                <div>
+                    <p><strong>{{#if username}}{{username}}{{else}}Community member{{/if}}</strong> {{body}}</p>
+                    {{#if canEdit}}
+                        <details>
+                            <summary>Edit comment</summary>
+                            <form action="{{../../action}}/{{../id}}/comments/{{id}}/edit" method="post">
+                                <label for="edit-comment-{{id}}">Your comment</label>
+                                <textarea id="edit-comment-{{id}}" name="body" required maxlength="500">{{body}}</textarea>
+                                <button type="submit">Save comment</button>
+                            </form>
+                        </details>
+                        <form action="{{../../action}}/{{../id}}/comments/{{id}}/delete" method="post">
+                            <button type="submit">Remove comment</button>
+                        </form>
+                    {{/if}}
+                </div>
+            {{else}}
+                <p>No comments yet.</p>
+            {{/each}}
+            {{#if ../user}}
+                <form action="{{../action}}/{{id}}/comments" method="post">
+                    <label for="comment-{{id}}">Add a comment</label>
+                    <textarea id="comment-{{id}}" name="body" required maxlength="500" rows="2"></textarea>
+                    <button type="submit">Post comment</button>
+                </form>
+            {{/if}}
         </article>
     {{else}}
         <p>No reviews yet.</p>
