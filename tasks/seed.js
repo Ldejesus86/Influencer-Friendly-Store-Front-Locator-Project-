@@ -106,7 +106,7 @@ const main = async () => {
     console.log(`Test user id:     ${TEST_USER_ID}`);
     console.log(`Test login:       testuser / ${TEST_PASSWORD}`);
     console.log('Start the app with "npm start", then open:');
-    console.log('  http://localhost:3000/dev-login');
+    console.log('http://localhost:3000/login');
 };
 
 try

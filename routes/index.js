@@ -1,5 +1,5 @@
 import ratingRoutes from './ratings.js';
-import devLoginRoutes from './devLogin.js'; //TEMPORARY: remove when real login exists
+import authRoutes from './auth.js';
 
 const constructorMethod = (app) => {
     app.get('/', (req,res) => {
@@ -11,13 +11,13 @@ const constructorMethod = (app) => {
     });
 
     app.use('/locations', ratingRoutes);
-    app.use('/dev-login', devLoginRoutes); //TEMPORARY: remove when real login exists
+    app.use('/', authRoutes);
 
     app.use((req,res) => {
         //registering fallback middleware for unmatched requests
         return res.status(404).send('Page Not Found');
     });
-    
+
 };
 
 export default constructorMethod;
