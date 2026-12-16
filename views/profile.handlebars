@@ -1,0 +1,55 @@
+<h1>My Profile</h1>
+
+<h2>Welcome, {{profile.firstName}}!</h2>
+
+<section>
+    <h2>Account Information</h2>
+
+    <dl>
+        <dt>First Name</dt>
+        <dd>{{profile.firstName}}</dd>
+
+        <dt>Last Name</dt>
+        <dd>{{profile.lastName}}</dd>
+
+        <dt>Username</dt>
+        <dd>{{profile.username}}</dd>
+
+        <dt>Email</dt>
+        <dd>{{profile.email}}</dd>
+
+        <dt>Account Type</dt>
+        <dd>{{profile.role}}</dd>
+
+        <dt>City</dt>
+        <dd>{{profile.city}}</dd>
+
+        <dt>State</dt>
+        <dd>{{profile.state}}</dd>
+
+        <dt>Biography</dt>
+        <dd>
+            {{#if profile.bio}}
+                {{profile.bio}}
+            {{else}}
+                No biography provided.
+            {{/if}}
+        </dd>
+    </dl>
+</section>
+
+{{#if isBusiness}}
+    <section>
+        <h2>Business Management</h2>
+
+        <p>
+            <a href="/business/dashboard">Manage Business Account</a>
+        </p>
+    </section>
+{{/if}}
+
+<form action="/logout" method="POST">
+    <button type="submit">Log Out</button>
+</form>
+
+<p><a href="/">Return to Home</a></p>

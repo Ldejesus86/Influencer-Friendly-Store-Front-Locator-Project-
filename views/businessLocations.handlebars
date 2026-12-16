@@ -1,0 +1,41 @@
+<h1>{{title}}</h1>
+
+{{#if updated}}
+    <p>Your location was updated successfully.</p>
+{{/if}}
+
+<section>
+    <h2>Your Managed Locations</h2>
+
+    {{#each locations}}
+        <article>
+            <h3>{{name}}</h3>
+
+            <p>{{description}}</p>
+            <p>Category: {{category}}</p>
+            <p>Neighborhood: {{neighborhood}}</p>
+            <p>{{address.city}}, {{address.state}}</p>
+            <p>Listing Status: {{listingStatus}}</p>
+
+            <p>
+                <a href="/business/locations/{{_id}}/edit">
+                    Edit Location
+                </a>
+            </p>
+
+            <p>
+                <a href="/locations/{{_id}}">
+                    View Public Listing
+                </a>
+            </p>
+        </article>
+    {{else}}
+        <p>You do not currently manage any approved locations.</p>
+
+        <p>
+            <a href="/business/claims">Submit an Ownership Claim</a>
+        </p>
+    {{/each}}
+</section>
+
+<p><a href="/business/dashboard">Return to Business Dashboard</a></p>

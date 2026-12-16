@@ -1,0 +1,35 @@
+<h1>{{title}}</h1>
+
+{{#each accounts}}
+    <section>
+        <h2>{{businessName}}</h2>
+
+        <dl>
+            <dt>Business Account ID</dt>
+            <dd>{{_id}}</dd>
+
+            <dt>Associated User ID</dt>
+            <dd>{{userId}}</dd>
+
+            <dt>Verification Status</dt>
+            <dd>{{verificationStatus}}</dd>
+
+            <dt>Submitted On</dt>
+            <dd>{{createdAt}}</dd>
+        </dl>
+
+        <form action="/admin/business-accounts/{{_id}}/review" method="POST">
+            <button type="submit" name="verificationStatus" value="Verified">
+                Approve
+            </button>
+
+            <button type="submit" name="verificationStatus" value="Rejected">
+                Reject
+            </button>
+        </form>
+    </section>
+{{else}}
+    <p>No pending business accounts require verification.</p>
+{{/each}}
+
+<p><a href="/admin/dashboard">Return to Administrator Dashboard</a></p>

@@ -1,0 +1,27 @@
+<h1>Login</h1>
+
+{{#if registered}}
+    <p class="success" role="status">
+        Account created successfully. Please log in.
+    </p>
+{{/if}}
+
+{{#if error}}
+    <p class="error" role="alert">{{error}}</p>
+{{/if}}
+
+<form action="/login" method="POST" id="login-form">
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email"
+        value="{{email}}" autocomplete="username" required>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password"
+        autocomplete="current-password" required>
+
+    <button type="submit">Log In</button>
+
+</form>
+
+<p>Don't have an account? <a href="/register">Register</a></p>
