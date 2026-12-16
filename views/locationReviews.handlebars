@@ -15,6 +15,8 @@
             </select>
             <label for="review-body">Your experience</label>
             <textarea id="review-body" name="body" required maxlength="2000" rows="5">{{body}}</textarea>
+            <label for="review-photos">Photo links (optional, one HTTPS link per line, up to four)</label>
+            <textarea id="review-photos" name="photoLinks" maxlength="4000" rows="2">{{photoLinks}}</textarea>
             <button type="submit">Save review</button>
         </form>
         {{#if ownReview}}
@@ -32,6 +34,13 @@
             <h3>{{#if username}}{{username}}{{else}}Community member{{/if}}</h3>
             <p>{{rating}} out of 5</p>
             <p>{{body}}</p>
+            {{#if photos}}
+                <ul>
+                    {{#each photos}}
+                        <li><a href="{{this}}" rel="noreferrer">View review photo</a></li>
+                    {{/each}}
+                </ul>
+            {{/if}}
             <p>{{likeCount}} likes</p>
             {{#if ../user}}
                 <form action="{{../action}}/{{id}}/{{#if likedByViewer}}unlike{{else}}like{{/if}}" method="post">
@@ -40,26 +49,15 @@
             {{/if}}
 
             <h4>Comments</h4>
-            {{#each comments}}
-                <div>
-                    <p><strong>{{#if username}}{{username}}{{else}}Community member{{/if}}</strong> {{body}}</p>
-                    {{#if canEdit}}
-                        <details>
-                            <summary>Edit comment</summary>
-                            <form action="{{../../action}}/{{../id}}/comments/{{id}}/edit" method="post">
-                                <label for="edit-comment-{{id}}">Your comment</label>
-                                <textarea id="edit-comment-{{id}}" name="body" required maxlength="500">{{body}}</textarea>
-                                <button type="submit">Save comment</button>
-                            </form>
-                        </details>
-                        <form action="{{../../action}}/{{../id}}/comments/{{id}}/delete" method="post">
-                            <button type="submit">Remove comment</button>
-                        </form>
-                    {{/if}}
-                </div>
+            {{#if comments}}
+                <ul>
+                    {{#each comments}}
+                        {{> reviewComment}}
+                    {{/each}}
+                </ul>
             {{else}}
                 <p>No comments yet.</p>
-            {{/each}}
+            {{/if}}
             {{#if ../user}}
                 <form action="{{../action}}/{{id}}/comments" method="post">
                     <label for="comment-{{id}}">Add a comment</label>
@@ -71,4 +69,23 @@
     {{else}}
         <p>No reviews yet.</p>
     {{/each}}
+    <section aria-labelledby="location-questions">
+        <h2 id="location-questions">Questions about {{locationName}}</h2>
+        {{#if questions}}
+            <ul>
+                {{#each questions}}
+                    {{> reviewComment}}
+                {{/each}}
+            </ul>
+        {{else}}
+            <p>No questions yet.</p>
+        {{/if}}
+        {{#if user}}
+            <form action="{{questionAction}}" method="post">
+                <label for="location-question">Ask a question</label>
+                <textarea id="location-question" name="body" required maxlength="500" rows="2"></textarea>
+                <button type="submit">Post question</button>
+            </form>
+        {{/if}}
+    </section>
 </main>
