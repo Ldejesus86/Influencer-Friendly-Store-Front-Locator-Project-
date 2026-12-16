@@ -4,6 +4,9 @@ import { engine } from 'express-handlebars';
 import session from 'express-session'; 
 import configRoutes from './routes/index.js'; 
 import { createRatingIndexes } from './data/ratings.js';
+import discoveryRoutes from './routes/discovery.js';
+import { createTrendingIndexes } from './data/trendingIndexes.js';
+import { startScoreRefreshJob } from './jobs/scoreRefreshJob.js';
 import createUserIndexes from ./data/users.js
 
 const app = express(); 
@@ -60,14 +63,17 @@ app.use((req, res, next) => {
     next();
 });
 
+app.use('/api/discovery', discoveryRoutes);
 configRoutes(app); 
 
 await createUserIndexes();
 await createRatingIndexes();
+await createTrendingIndexes();
 
 app.listen(PORT, () => {
     console.log('Server is running'); 
     console.log(`Application available at http://localhost:${PORT}`);
+    startScoreRefreshJob();
 }); 
 
 
