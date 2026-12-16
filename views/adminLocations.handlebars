@@ -1,0 +1,75 @@
+<h1>{{title}}</h1>
+
+{{#each locations}}
+    <section>
+        <h2>{{name}}</h2>
+
+        <dl>
+            <dt>Location ID</dt>
+            <dd>{{_id}}</dd>
+
+            <dt>Description</dt>
+            <dd>{{description}}</dd>
+
+            <dt>Category</dt>
+            <dd>{{category}}</dd>
+
+            <dt>Neighborhood</dt>
+            <dd>{{neighborhood}}</dd>
+
+            <dt>Address</dt>
+            <dd>
+                {{address.street}} {{address.unit}}
+                {{address.city}}, {{address.state}}
+                {{address.zipCode}}
+                {{address.landmarkOrStreetIntersection}}
+            </dd>
+
+            <dt>Coordinates</dt>
+            <dd>
+                {{coordinates.latitude}},
+                {{coordinates.longitude}}
+            </dd>
+
+            <dt>Creator-Friendly Attributes</dt>
+            <dd>
+                <ul>
+                    {{#each creatorFriendlyAttributes}}
+                        <li>{{this}}</li>
+                    {{else}}
+                        <li>None specified.</li>
+                    {{/each}}
+                </ul>
+            </dd>
+
+            <dt>Photography Policy</dt>
+            <dd>{{photoPolicy}}</dd>
+
+            <dt>Video Policy</dt>
+            <dd>{{videoPolicy}}</dd>
+
+            <dt>Submitted By</dt>
+            <dd>{{submittedBy}}</dd>
+
+            <dt>Listing Status</dt>
+            <dd>{{listingStatus}}</dd>
+
+            <dt>Submission Date</dt>
+            <dd>{{createdAt}}</dd>
+        </dl>
+
+        <form action="/admin/locations/{{_id}}/review" method="POST">
+            <button type="submit" name="listingStatus" value="Approved">
+                Approve Location
+            </button>
+
+            <button type="submit" name="listingStatus" value="Rejected">
+                Reject Location
+            </button>
+        </form>
+    </section>
+{{else}}
+    <p>No pending locations require moderation.</p>
+{{/each}}
+
+<p><a href="/admin/dashboard">Return to Administrator Dashboard</a></p>

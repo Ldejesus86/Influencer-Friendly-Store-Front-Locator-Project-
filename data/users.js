@@ -1,21 +1,32 @@
 import bcrypt from 'bcrypt';
 import { ObjectId } from 'mongodb';
 import { users, locations } from '../config/mongoCollections.js';
-import { checkId, checkString, checkChoice } from '../helpers.js';
+import {
+    checkId,
+    checkChoice,
+    checkEmail,
+    checkUsername,
+    checkPassword,
+    checkName,
+    checkCity,
+    checkState,
+    checkBio,
+    checkPasswordConfirmation,
+    PUBLIC_REGISTRATION_ROLES
+} from '../helpers.js';
 
 const SALT_ROUNDS = 10;
-const USER_ROLES = ['general', 'creator'];
 
-const checkEmail = (email) => {
-    email = checkString(email, 'Email').toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw 'Invalid email address';
-    return email;
-};
 
-const checkPassword = (password) => {
+const checkLoginPassword = (password) => {
     if (typeof password !== 'string' || password.length === 0) throw 'Password must be provided';
     if (/\s/.test(password)) throw 'Password cannot contain spaces';
     if (password.length < 8) throw 'Password must be at least 8 characters long';
+
+    if (Buffer.byteLength(password, 'utf8') > 72) {
+        throw 'Password cannot exceed 72 bytes';
+    }
+
     return password;
 };
 
@@ -27,9 +38,13 @@ const toPublicUser = (user) => ({
     username: user.username,
     email: user.email,
     role: user.role,
+    city: user.city || '',
+    state: user.state || '',
     bio: user.bio || '',
     socialLinks: user.socialLinks || {},
     savedLocations: (user.savedLocations || []).map((id) => id.toString()),
+    submittedLocations: (user.submittedLocations || []).map((id) => id.toString()),
+    submittedReviews: (user.submittedReviews || []).map((id) => id.toString()),
     createdAt: user.createdAt
 });
 
@@ -39,13 +54,29 @@ export const createUserIndexes = async () => {
     await userCollection.createIndex({ username: 1 }, { unique: true });
 };
 
-export const registerUser = async ({ firstName, lastName, username, email, password, role = 'general' }) => {
-    firstName = checkString(firstName, 'First name');
-    lastName = checkString(lastName, 'Last name');
-    username = checkString(username, 'Username').toLowerCase();
+export const registerUser = async ({
+    firstName,
+    lastName,
+    username,
+    email,
+    password,
+    confirmPassword,
+    role,
+    city,
+    state,
+    bio
+ }) => {
+
+    firstName = checkName(firstName, 'First name');
+    lastName = checkName(lastName, 'Last name');
+    username = checkUsername(username);
     email = checkEmail(email);
     password = checkPassword(password);
-    role = checkChoice(role, USER_ROLES, 'Role');
+    checkPasswordConfirmation(password, confirmPassword);
+    role = checkChoice(role, PUBLIC_REGISTRATION_ROLES, 'Role');
+    city = checkCity(city);
+    state = checkState(state);
+    bio = checkBio(bio);
 
     const userCollection = await users();
     const existing = await userCollection.findOne({ $or: [{ email }, { username }] });
@@ -62,21 +93,35 @@ export const registerUser = async ({ firstName, lastName, username, email, passw
         email,
         hashedPassword,
         role,
-        bio: '',
-        socialLinks: { instagram: '', tiktok: '', youtube: '', portfolio: '' },
+        city,
+        state,
+        bio,
         savedLocations: [],
+        submittedLocations: [],
+        submittedReviews: [],
+        socialLinks: {
+            instagram: '',
+            tiktok: '',
+            youtube: '',
+            portfolio: ''
+        },
         createdAt: new Date()
     };
 
     const insertInfo = await userCollection.insertOne(newUser);
     if (!insertInfo.acknowledged || !insertInfo.insertedId) throw 'Could not create user';
 
-    return toPublicUser({ ...newUser, _id: insertInfo.insertedId });
+
+
+    return toPublicUser({
+        ...newUser,
+        _id: insertInfo.insertedId
+    });
 };
 
 export const loginUser = async (email, password) => {
     email = checkEmail(email);
-    password = checkPassword(password);
+    password = checkLoginPassword(password);
 
     const userCollection = await users();
     const user = await userCollection.findOne({ email });

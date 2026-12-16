@@ -1,0 +1,59 @@
+<h1>{{title}}</h1>
+
+{{#each claims}}
+    <section>
+        <h2>Ownership Claim: {{_id}}</h2>
+
+        <dl>
+            <dt>Business Account ID</dt>
+            <dd>{{businessAccountId}}</dd>
+
+            <dt>Location ID</dt>
+            <dd>{{locationId}}</dd>
+
+            <dt>Applicant Name</dt>
+            <dd>{{applicantName}}</dd>
+
+            <dt>Relationship to Business</dt>
+            <dd>{{relationshipToBusiness}}</dd>
+
+            <dt>Business Email</dt>
+            <dd>{{businessEmail}}</dd>
+
+            <dt>Claim Status</dt>
+            <dd>{{claimStatus}}</dd>
+
+            <dt>Submitted</dt>
+            <dd>{{createdAt}}</dd>
+        </dl>
+
+        <h3>Supporting Documents</h3>
+
+        <ul>
+            {{#each supportingDocuments}}
+                <li>{{this}}</li>
+            {{else}}
+                <li>No supporting documents provided.</li>
+            {{/each}}
+        </ul>
+
+        <form action="/admin/business-claims/{{_id}}/review"
+            method="POST">
+
+            <label for="reviewNotes-{{_id}}">Review Notes</label>
+            <textarea id="reviewNotes-{{_id}}"
+                name="reviewNotes" rows="4"></textarea>
+
+            <button type="submit" name="claimStatus"
+                value="Approved">Approve Claim</button>
+
+            <button type="submit" name="claimStatus"
+                value="Rejected">Reject Claim</button>
+
+        </form>
+    </section>
+{{else}}
+    <p>No pending ownership claims require review.</p>
+{{/each}}
+
+<a href="/admin/dashboard">Return to Administrator Dashboard</a>

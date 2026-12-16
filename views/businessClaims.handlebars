@@ -1,0 +1,82 @@
+<h1>Business Ownership Claims</h1>
+
+<p>Business: {{account.businessName}}</p>
+
+<section>
+    <h2>Submit an Ownership Claim</h2>
+
+    {{#if claimableLocations}}
+        <form action="/business/claims" method="POST">
+
+            <label for="locationId">Location</label>
+            <select id="locationId" name="locationId" required>
+                <option value="">Select a location</option>
+
+                {{#each claimableLocations}}
+                    <option value="{{_id}}">
+                        {{name}} - {{address.city}}, {{address.state}}
+                    </option>
+                {{/each}}
+            </select>
+
+            <label for="applicantName">Applicant Name</label>
+            <input type="text" id="applicantName"
+                name="applicantName" required>
+
+            <label for="relationshipToBusiness">
+                Relationship to Business
+            </label>
+            <input type="text" id="relationshipToBusiness"
+                name="relationshipToBusiness" required>
+
+            <label for="businessEmail">Business Email</label>
+            <input type="email" id="businessEmail"
+                name="businessEmail" required>
+
+            <label for="supportingDocuments">
+                Supporting Document References
+            </label>
+            <textarea id="supportingDocuments"
+                name="supportingDocuments" rows="4"
+                placeholder="Enter one document reference per line"></textarea>
+
+            <button type="submit">Submit Ownership Claim</button>
+
+        </form>
+    {{else}}
+        <p>No locations are currently available to claim.</p>
+    {{/if}}
+</section>
+
+<section>
+    <h2>Ownership Claim History</h2>
+
+    {{#each claims}}
+        <article>
+            <h3>Claim: {{_id}}</h3>
+
+            <dl>
+                <dt>Location ID</dt>
+                <dd>{{locationId}}</dd>
+
+                <dt>Applicant</dt>
+                <dd>{{applicantName}}</dd>
+
+                <dt>Status</dt>
+                <dd>{{claimStatus}}</dd>
+
+                <dt>Submitted</dt>
+                <dd>{{createdAt}}</dd>
+
+                {{#if reviewNotes}}
+                    <dt>Review Notes</dt>
+                    <dd>{{reviewNotes}}</dd>
+                {{/if}}
+            </dl>
+        </article>
+    {{else}}
+        <p>You have not submitted any ownership claims.</p>
+    {{/each}}
+</section>
+
+<a href="/business/dashboard">Return to Business Dashboard</a>

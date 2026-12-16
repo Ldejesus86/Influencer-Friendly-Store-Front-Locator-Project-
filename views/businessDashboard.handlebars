@@ -1,0 +1,53 @@
+<h1>{{title}}</h1>
+
+{{#if error}}
+    <p class="error" role="alert">{{error}}</p>
+{{/if}}
+
+{{#if account}}
+    <section>
+        <h2>Business Account Details</h2>
+
+        <dl>
+            <dt>Business Name</dt>
+            <dd>{{account.businessName}}</dd>
+
+            <dt>Verification Status</dt>
+            <dd>{{account.verificationStatus}}</dd>
+
+            <dt>Managed Locations</dt>
+            <dd>{{account.managedLocationIds.length}}</dd>
+        </dl>
+
+        {{#if isVerified}}
+            <p>
+                <a href="/business/claims">Manage Ownership Claims</a>
+            </p>
+
+            <p>
+                <a href="/business/locations">Manage Business Locations</a>
+            </p>
+        {{/if}}
+    </section>
+{{else}}
+    <section>
+        <h2>Create Business Account</h2>
+
+        <p>Create your business account to begin the verification process.</p>
+
+        <form action="/business/create" method="POST" id="business-account-form">
+            <label for="businessName">Business Name</label>
+            <input
+                type="text"
+                id="businessName"
+                name="businessName"
+                value="{{businessName}}"
+                required
+            >
+
+            <button type="submit">Create Business Account</button>
+        </form>
+    </section>
+{{/if}}
+
+<a href="/profile">Return to Profile</a>
