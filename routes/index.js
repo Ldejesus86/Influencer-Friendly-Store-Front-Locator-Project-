@@ -1,3 +1,4 @@
+import reviewRoutes from './reviews.js';
 import ratingRoutes from './ratings.js';
 import devLoginRoutes from './devLogin.js'; //TEMPORARY: remove when real login exists
 
@@ -10,6 +11,7 @@ const constructorMethod = (app) => {
         });
     });
 
+    app.use('/locations', reviewRoutes);
     app.use('/locations', ratingRoutes);
     app.use('/dev-login', devLoginRoutes); //TEMPORARY: remove when real login exists
 
