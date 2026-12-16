@@ -1,0 +1,66 @@
+<link rel="stylesheet" href="/public/css/trending.css">
+
+<div class="trend-page">
+    <h1 class="trend-title">Discover Locations</h1>
+    <p class="trend-intro">See which creator-friendly spots people are saving, reviewing and talking about right now.</p>
+
+    <nav class="trend-tabs">
+        {{#each tabs}}
+        <a href="{{url}}" class="trend-tab{{#if active}} trend-tab-active{{/if}}">{{label}}</a>
+        {{/each}}
+    </nav>
+
+    <form class="trend-filters" method="GET" action="/trending">
+        <input type="hidden" name="view" value="{{view}}">
+        <label>City
+            <input type="text" name="city" value="{{city}}" placeholder="New York">
+        </label>
+        <label>State
+            <input type="text" name="region" value="{{region}}" placeholder="NY">
+        </label>
+        <button type="submit">Filter</button>
+        {{#if filtered}}
+        <a class="trend-clear" href="{{clearUrl}}">Clear filters</a>
+        {{/if}}
+    </form>
+
+    {{#if hasItems}}
+    <p class="trend-count">{{viewLabel}}: {{total}} locations</p>
+
+    <ul class="trend-list">
+        {{#each items}}
+        <li class="trend-card">
+            <div class="trend-rank">{{rank}}</div>
+            <div class="trend-info">
+                <h2 class="trend-name">{{name}}</h2>
+                {{#if place}}<p class="trend-place">{{place}}</p>{{/if}}
+                <div class="trend-stats">
+                    {{#each stats}}
+                    <div class="trend-stat">
+                        <span class="trend-stat-label">{{label}}</span>
+                        <span class="trend-stat-value">{{value}}</span>
+                    </div>
+                    {{/each}}
+                </div>
+            </div>
+            <div class="trend-headline">
+                <span class="trend-headline-value">{{headlineValue}}</span>
+                <span class="trend-headline-label">{{headlineLabel}}</span>
+            </div>
+        </li>
+        {{/each}}
+    </ul>
+
+    {{#if hasPages}}
+    <div class="trend-pages">
+        {{#if prevUrl}}<a href="{{prevUrl}}">&larr; Previous</a>{{/if}}
+        <span>Page {{page}} of {{totalPages}}</span>
+        {{#if nextUrl}}<a href="{{nextUrl}}">Next &rarr;</a>{{/if}}
+    </div>
+    {{/if}}
+
+    <p class="trend-updated">Scores update every hour. Last updated: {{updatedAt}}</p>
+    {{else}}
+    <p class="trend-empty">{{emptyMessage}}</p>
+    {{/if}}
+</div>
