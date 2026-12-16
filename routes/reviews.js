@@ -1,9 +1,13 @@
 import { Router } from 'express';
+import { ObjectId } from 'mongodb';
 import { checkId } from '../helpers.js';
 import * as reviewData from '../data/reviews.js';
+import * as commentData from '../data/reviewComments.js';
+import * as likeData from '../data/reviewLikes.js';
 
 const router = Router();
 const reviewPath = '/:locationId/reviews';
+const interactionPath = reviewPath + '/:reviewId';
 
 const showError = (res, status, message) =>
     res.status(status).render('error', { title: 'Location reviews', error: message });
@@ -27,6 +31,30 @@ const renderReviews = async (req, res, formError) => {
     const entries = await reviewData.getLocationReviews(locationId);
     const userId = req.session.user?._id;
     const ownReview = entries.find((entry) => entry.userId.toString() === userId?.toString());
+    const reviewIds = entries.map((entry) => entry._id);
+    const [comments, likeCounts] = await Promise.all([
+        commentData.getReviewComments(new ObjectId(locationId), reviewIds),
+        likeData.getReviewLikeCounts(reviewIds, userId)
+    ]);
+    const reviewById = new Map();
+    for (const entry of entries) {
+        entry.id = entry._id.toString();
+        entry.comments = [];
+        entry.likeCount = 0;
+        reviewById.set(entry.id, entry);
+    }
+    for (const comment of comments) {
+        reviewById.get(comment.reviewId.toString()).comments.push({
+            ...comment,
+            id: comment._id.toString(),
+            canEdit: comment.userId.toString() === userId?.toString()
+        });
+    }
+    for (const like of likeCounts) {
+        const entry = reviewById.get(like._id.toString());
+        entry.likeCount = like.count;
+        entry.likedByViewer = like.likedByViewer;
+    }
     // Keep what the user typed if the form fails validation.
     const formValues = formError ? req.body : ownReview;
     return res.render('locationReviews', {
@@ -70,5 +98,37 @@ router.post(`${reviewPath}/delete`, requireLogin, async (req, res) => {
     await reviewData.removeReview(locationId, req.session.user._id);
     return res.redirect(303, `/locations/${locationId}/reviews`);
 });
+
+// Each action must target an active review at this location.
+const handleInteraction = (action) => async (req, res) => {
+    const { locationId } = req.reviewLocation;
+    const userId = req.session.user._id;
+    try {
+        const review = await reviewData.getActiveReview(locationId, req.params.reviewId);
+        if (!review) return showError(res, 404, 'Review not found');
+        const updated = await action(review, userId, req);
+        if (updated === false) return showError(res, 404, 'Your comment was not found');
+        return res.redirect(303, `/locations/${locationId}/reviews#review-${review._id}`);
+    } catch (error) {
+        if (typeof error !== 'string') throw error;
+        return showError(res, 400, error);
+    }
+};
+
+router.post(interactionPath + '/comments', requireLogin, handleInteraction(
+    (review, userId, req) => commentData.addReviewComment(review, userId, req.body?.body)
+));
+router.post(interactionPath + '/comments/:commentId/edit', requireLogin, handleInteraction(
+    (review, userId, req) => commentData.editReviewComment(review, userId, req.params.commentId, req.body?.body)
+));
+router.post(interactionPath + '/comments/:commentId/delete', requireLogin, handleInteraction(
+    (review, userId, req) => commentData.removeReviewComment(review, userId, req.params.commentId)
+));
+router.post(interactionPath + '/like', requireLogin, handleInteraction(
+    (review, userId) => likeData.likeReview(review._id, userId)
+));
+router.post(interactionPath + '/unlike', requireLogin, handleInteraction(
+    (review, userId) => likeData.unlikeReview(review._id, userId)
+));
 
 export default router;
