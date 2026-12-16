@@ -1,3 +1,5 @@
+import { getAdminById } from '../data/administrators.js';
+
 export const requireAuthentication = (req, res, next) => {
     if
     (
@@ -31,4 +33,35 @@ export const requireRole = (...allowedRoles) => {
 
         next();
     };
+};
+
+export const requireAdmin = async (req, res, next) => {
+    if (
+        req.session.admin === undefined ||
+        req.session.admin === null ||
+        req.session.admin._id === undefined ||
+        req.session.admin._id === null ||
+        req.session.admin._id === ''
+    ) {
+        return res.redirect('/admin/login');
+    }
+
+    try {
+        const admin = await getAdminById(req.session.admin._id);
+
+        res.locals.admin = admin;
+
+        next();
+
+    } catch (e) {
+        if (typeof e === 'string') {
+            delete req.session.admin;
+
+            return res.redirect('/admin/login');
+        }
+
+        return res.status(500).send(
+            'Unable to verify administrator access'
+        );
+    }
 };

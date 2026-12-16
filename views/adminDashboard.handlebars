@@ -1,0 +1,37 @@
+<h1>Administrator Dashboard</h1>
+
+<h2>Welcome, {{admin.displayName}}!</h2>
+
+<section>
+    <h2>Administrator Information</h2>
+
+    <dl>
+        <dt>Display Name</dt>
+        <dd>{{admin.displayName}}</dd>
+
+        <dt>Email</dt>
+        <dd>{{admin.email}}</dd>
+
+        <dt>Account Status</dt>
+        <dd>Active</dd>
+
+        <dt>Last Login</dt>
+        <dd>{{admin.lastLoginAt}}</dd>
+    </dl>
+</section>
+
+<section>
+    <h2>Administrative Responsibilities</h2>
+
+    <ul>
+        <li>Business account verification</li>
+        <li>Business ownership claim review</li>
+        <li>Location listing moderation</li>
+    </ul>
+</section>
+
+<form action="/admin/logout" method="POST">
+    <button type="submit">Log Out</button>
+</form>
+
+<p><a href="/">Return to Home</a></p>
