@@ -7,6 +7,8 @@ import { createRatingIndexes } from './data/ratings.js';
 import discoveryRoutes from './routes/discovery.js';
 import { createTrendingIndexes } from './data/trendingIndexes.js';
 import { startScoreRefreshJob } from './jobs/scoreRefreshJob.js';
+import trendingPageRoutes from './routes/trendingPage.js';
+import devTrendingRoutes from './routes/devTrending.js';
 import { createUserIndexes } from './data/users.js';
 
 const app = express(); 
@@ -64,6 +66,8 @@ app.use((req, res, next) => {
 });
 
 app.use('/api/discovery', discoveryRoutes);
+app.use('/trending', trendingPageRoutes);
+app.use('/dev-trending', devTrendingRoutes);
 configRoutes(app); 
 
 await createUserIndexes();
