@@ -137,3 +137,47 @@ img { max-width: 100%; height: auto; }
     .page-content { padding: 24px 16px; }
     section, article { padding: 16px; }
 }
+
+/* Account forms use a clear primary action and fit typical desktop screens. */
+#registration-form {
+    max-width: 780px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+}
+
+#registration-form .form-field label {
+    margin: 0 0 4px;
+}
+
+#registration-form input,
+#registration-form select,
+#registration-form textarea {
+    max-width: none;
+    padding: 8px 12px;
+}
+
+#registration-form textarea { min-height: 44px; }
+
+#registration-form button[type="submit"] {
+    grid-column: 1 / -1;
+}
+
+#login-form button[type="submit"],
+#admin-login-form button[type="submit"],
+#registration-form button[type="submit"] {
+    display: block;
+    width: 100%;
+    margin: 12px 0 0;
+}
+
+@media (max-width: 600px) {
+    #registration-form {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+}
