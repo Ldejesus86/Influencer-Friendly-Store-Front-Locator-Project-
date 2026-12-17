@@ -34,7 +34,10 @@ export const getLocationBasics = async (locationId) => {
     locationId = checkId(locationId, 'Location id');
     const locationCollection = await locations();
     const location = await locationCollection.findOne(
-        { _id: new ObjectId(locationId) },
+        {
+            _id: new ObjectId(locationId),
+            $or: [{ listingStatus: 'Approved' }, { listingStatus: { $exists: false } }]
+        },
         { projection: { _id: 1, name: 1 } }
     );
     if(!location) throw 'Location not found';
