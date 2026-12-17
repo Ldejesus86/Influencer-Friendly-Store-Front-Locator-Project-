@@ -3,9 +3,28 @@
 
 CS 546 Web Development — Final Project, Group 9
 
+## Team Members
+
+- Brien Bledsoe
+- Tamia Wellington
+- Philip Samuel
+- Liri Doron
+- Luisblack Dejesus
+
 ## Project Overview
 
-Social Experiment is a web application designed to help content creators discover influencer-friendly locations and connect with businesses for potential collaborations.
+Social Experiment is a full-stack web application designed to help content creators discover influencer-friendly locations and connect with businesses.
+
+## Application Features
+
+- User registration, authentication, and role-based authorization
+- Business account registration and administrator verification
+- Location ownership claims and administrator approval
+- Location submission and moderation
+- Business location management
+- Public location discovery
+- Community ratings, reviews, comments, and likes
+- Trending locations and score calculation
 
 ## Technology Stack
 
@@ -18,20 +37,18 @@ Social Experiment is a web application designed to help content creators discove
 - bcrypt
 - dotenv
 
-## Local Development Setup
+## Application Setup Instructions
 
 ### 1. Prerequisites
 
 - Node.js and npm
 - MongoDB Community Server
-- Git
 
-### 2. Clone the Repository
+### 2. Extract the Project
 
-```bash
-git clone https://github.com/Ldejesus86/Influencer-Friendly-Store-Front-Locator-Project-.git
-cd Influencer-Friendly-Store-Front-Locator-Project-
-```
+Extract the submitted ZIP file into a local directory.
+
+Open a terminal in the extracted project directory containing `package.json` and `app.js`.
 
 ### 3. Install Dependencies
 
@@ -52,33 +69,92 @@ SESSION_SECRET=replace_with_your_own_secret
 
 Replace the session secret with your own securely generated value.
 
-Do not commit your `.env` file to GitHub.
-
 ### 5. Start MongoDB
 
-Ensure your local MongoDB service is running before using database-dependent features.
+Ensure your local MongoDB service is running before executing the database seed script or starting the application.
 
-### 6. Start the Application
+### 6. Seed the Database
+
+Execute the following command to populate the application database:
+
+```bash
+npm run seed
+```
+
+The primary database seed script is located at:
+
+```text
+tasks/seed.js
+```
+
+An additional trending data seed script is provided at:
+
+```text
+tasks/seedTrending.js
+```
+
+Use a dedicated project database to avoid affecting unrelated data.
+
+### 7. Create an Administrator Account
+
+To access administrator functionality, add the following variables to your `.env` file:
+
+```env
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=AdminDemo123!
+ADMIN_DISPLAY_NAME=Project Administrator
+```
+
+These are example credentials for local evaluation. They can be replaced with your own credentials.
+
+Execute:
+
+```bash
+node tasks/createAdmin.js
+```
+
+Upon successful creation, the terminal will display an administrator account creation confirmation.
+
+The administrator login page is available at:
+
+```text
+http://localhost:3000/admin/login
+```
+
+### 8. Start the Application
+
+Execute:
 
 ```bash
 npm start
 ```
 
-Open http://localhost:3000 in your browser.
+Open the following URL in your browser:
 
+```text
+http://localhost:3000
+```
 
+### 9. Access Application Functionality
 
-## Development Guidelines
+| Functionality | Route |
+|---|---|
+| Homepage | `/` |
+| User Registration | `/register` |
+| User Login | `/login` |
+| User Profile | `/profile` |
+| Location Discovery | `/locations` |
+| Location Submission | `/locations/submit` |
+| Business Dashboard | `/business/dashboard` |
+| Administrator Login | `/admin/login` |
+| Administrator Dashboard | `/admin/dashboard` |
 
-- Follow CS 546 course implementation patterns.
-- Use ES modules and async/await.
-- Perform appropriate input validation.
-- Maintain consistent collection and variable naming.
-- Do not commit credentials or node_modules.
-- Coordinate shared application changes with team members.
+Protected functionality requires authentication and the appropriate account permissions.
+
+## Repository
+
+https://github.com/Ldejesus86/Influencer-Friendly-Store-Front-Locator-Project-
 
 ## Project Status
 
-The initial MongoDB and Express application infrastructure has been implemented and tested.
-
-Individual application features are currently under development.
+Final project submission for CS 546 Web Development, Group 9.
