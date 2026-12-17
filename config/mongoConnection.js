@@ -10,7 +10,7 @@ let _db = undefined; //will use to store DB instance
 export const dbConnection = async () => {
     if(!_connection)
     {
-        _connection = await MongoClient.connect(mongoConfig.serverUrl); 
+        _connection = await MongoClient.connect('mongodb://127.0.0.1:27017/'); 
         //waits for established mongoDB connection 
         _db = _connection.db(mongoConfig.database);
         //retrieves configured database instance

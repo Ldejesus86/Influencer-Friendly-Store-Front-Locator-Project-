@@ -1,6 +1,9 @@
 import reviewRoutes from './reviews.js';
 import ratingRoutes from './ratings.js';
-import devLoginRoutes from './devLogin.js'; //TEMPORARY: remove when real login exists
+import authRoutes from './auth.js';
+import adminRoutes from './admin.js';
+import businessRoutes from './business.js';
+import locationRoutes from './locations.js';
 
 const constructorMethod = (app) => {
     app.get('/', (req,res) => {
@@ -13,7 +16,10 @@ const constructorMethod = (app) => {
 
     app.use('/locations', reviewRoutes);
     app.use('/locations', ratingRoutes);
-    app.use('/dev-login', devLoginRoutes); //TEMPORARY: remove when real login exists
+    app.use('/locations', locationRoutes);
+    app.use('/', authRoutes);
+    app.use('/admin', adminRoutes);
+    app.use('/business', businessRoutes);
 
     app.use((req,res) => {
         //registering fallback middleware for unmatched requests

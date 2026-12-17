@@ -1,0 +1,128 @@
+<h1>{{location.name}}</h1>
+<p>
+    <a href="/locations/{{location._id}}/reviews">View Community Reviews</a>
+</p>
+
+<section>
+    <h2>About This Location</h2>
+
+    <p>{{location.description}}</p>
+    <p>Category: {{location.category}}</p>
+    <p>Neighborhood: {{location.neighborhood}}</p>
+
+    <h3>Content Categories</h3>
+    <ul>
+        {{#each location.contentCategories}}
+            <li>{{this}}</li>
+        {{else}}
+            <li>No content categories specified.</li>
+        {{/each}}
+    </ul>
+</section>
+
+<section>
+    <h2>Address</h2>
+
+    {{#if location.address.street}}
+        <p>{{location.address.street}}</p>
+    {{/if}}
+
+    {{#if location.address.unit}}
+        <p>Unit: {{location.address.unit}}</p>
+    {{/if}}
+
+    <p>
+        {{location.address.city}},
+        {{location.address.state}}
+        {{location.address.zipCode}}
+    </p>
+
+    {{#if location.address.landmarkOrStreetIntersection}}
+        <p>
+            Landmark or Intersection:
+            {{location.address.landmarkOrStreetIntersection}}
+        </p>
+    {{/if}}
+
+    <p>Latitude: {{location.coordinates.latitude}}</p>
+    <p>Longitude: {{location.coordinates.longitude}}</p>
+</section>
+
+<section>
+    <h2>Creator-Friendly Information</h2>
+
+    <ul>
+        {{#each location.creatorFriendlyAttributes}}
+            <li>{{this}}</li>
+        {{else}}
+            <li>No creator-friendly attributes specified.</li>
+        {{/each}}
+    </ul>
+
+    <h3>Photography Policy</h3>
+    <p>{{location.photoPolicy}}</p>
+
+    <h3>Video Policy</h3>
+    <p>{{location.videoPolicy}}</p>
+</section>
+
+<section>
+    <h2>Operating Hours</h2>
+
+    <dl>
+        <dt>Monday</dt>
+        <dd>{{location.operatingHours.monday}}</dd>
+
+        <dt>Tuesday</dt>
+        <dd>{{location.operatingHours.tuesday}}</dd>
+
+        <dt>Wednesday</dt>
+        <dd>{{location.operatingHours.wednesday}}</dd>
+
+        <dt>Thursday</dt>
+        <dd>{{location.operatingHours.thursday}}</dd>
+
+        <dt>Friday</dt>
+        <dd>{{location.operatingHours.friday}}</dd>
+
+        <dt>Saturday</dt>
+        <dd>{{location.operatingHours.saturday}}</dd>
+
+        <dt>Sunday</dt>
+        <dd>{{location.operatingHours.sunday}}</dd>
+    </dl>
+</section>
+
+<section>
+    <h2>Photos</h2>
+
+    <ul>
+        {{#each location.photos}}
+            <li>{{this}}</li>
+        {{else}}
+            <li>No photos available.</li>
+        {{/each}}
+    </ul>
+</section>
+
+<section>
+    <h2>Community Ratings</h2>
+
+    <p>
+        <a href="/locations/{{location._id}}/ratings/summary">
+            View Rating Summary
+        </a>
+    </p>
+
+    {{#if user}}
+        <p>
+            <a href="/locations/{{location._id}}/rating">
+                Submit or Update Your Rating
+            </a>
+        </p>
+    {{else}}
+        <p><a href="/login">Sign in</a> to rate this location.</p>
+    {{/if}}
+</section>
+
+<p><a href="/locations">Return to Locations</a></p>
