@@ -12,9 +12,9 @@
 //   Review created or edited           upsertReviewInteraction(userId, locationId, rating)
 //   Review removed / restored          setReviewActive(userId, locationId, false or true)
 //   Admin flags / unflags a user       setUserFlagged(userId, true or false)
-//   Admin merges duplicate locations   mergeLocationInteractions(duplicateId, survivorId), then the
-//                                      Reviews owner calls upsertReviewInteraction for the kept
-//                                      review, then refreshScores() (scoreRefreshService.js)
+//   Admin merges duplicate locations   mergeLocationReviews(duplicateId, survivorId), then
+//                                      mergeLocationInteractions(duplicateId, survivorId),
+//                                      then refreshScores() (scoreRefreshService.js)
 //
 // Notes:
 //   - Only a review's overall 1-5 star counts (5 points). Attribute ratings (ratings.js) do not.
@@ -130,7 +130,11 @@ export const mergeLocationInteractions = async (duplicateId, survivorId) => {
     survivorId = new ObjectId(checkId(survivorId, 'Survivor location id'));
 
     const interactionCollection = await locationInteractions();
-    const duplicateInteractions = await interactionCollection.find({ locationId: duplicateId }).toArray();
+    // Review activity is reconciled by mergeLocationReviews using the kept review.
+    const duplicateInteractions = await interactionCollection.find({
+        locationId: duplicateId,
+        actionType: { $ne: 'review' }
+    }).toArray();
 
     for (const item of duplicateInteractions) {
         // Skip it if this user already has the same active action on the surviving location
