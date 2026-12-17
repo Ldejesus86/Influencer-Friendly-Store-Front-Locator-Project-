@@ -25,17 +25,17 @@
 
 .trend-tab {
     padding: 8px 14px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border);
     border-radius: 20px;
-    background: #fff;
+    background: var(--surface);
     color: #333;
     text-decoration: none;
 }
 
 .trend-tab-active {
-    background: #222;
-    border-color: #222;
-    color: #fff;
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: var(--surface);
 }
 
 /* City and state filter */
@@ -57,16 +57,17 @@
 .trend-filters input[type="text"] {
     margin-top: 4px;
     padding: 8px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border);
     border-radius: 6px;
 }
 
 .trend-filters button {
     padding: 9px 16px;
+    margin: 0;
     border: none;
     border-radius: 6px;
-    background: #222;
-    color: #fff;
+    background: var(--accent-dark);
+    color: var(--surface);
     cursor: pointer;
 }
 
@@ -93,10 +94,10 @@
     gap: 16px;
     margin-bottom: 12px;
     padding: 16px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border);
     border-radius: 10px;
-    background: #fff;
-    color: #222;
+    background: var(--surface);
+    color: var(--accent-dark);
 }
 
 .trend-rank {
@@ -149,7 +150,7 @@
     min-width: 90px;
     padding: 8px 12px;
     border-radius: 8px;
-    background: #f1f1f1;
+    background: #edf2ee;
 }
 
 .trend-headline-value {
