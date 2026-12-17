@@ -7,6 +7,23 @@
     <link rel="stylesheet" href="/public/css/main.css">
 </head>
 <body>
-    {{{body}}}
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="site-brand" href="/">The Social Experiment</a>
+            <div class="site-links">
+                <a href="/locations">Locations</a>
+                <a href="/trending">Trending</a>
+                {{#if user}}
+                    <a href="/profile">My Profile</a>
+                {{else}}
+                    <a href="/login">Log in</a>
+                    <a href="/register">Register</a>
+                {{/if}}
+            </div>
+        </nav>
+    </header>
+    <div class="page-content">
+        {{{body}}}
+    </div>
 </body>
 </html>
