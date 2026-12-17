@@ -1,6 +1,8 @@
 import { ObjectId } from 'mongodb';
-import { locations, reviews } from '../config/mongoCollections.js';
+import { locations, reviews, users } from '../config/mongoCollections.js';
 import { checkId, checkStarRating, checkString, checkUrl } from '../helpers.js';
+
+import { upsertReviewInteraction, setReviewActive } from './interactionService.js';
 
 const MAX_REVIEW_LENGTH = 2000;
 
@@ -76,6 +78,16 @@ export const saveReview = async (locationId, userId, input) => {
         // Another request created the review first. Update that same review.
         await reviewCollection.updateOne(filter, update);
     }
+
+    // Use the stored review so repeat submissions preserve the original date.
+    const saved = await reviewCollection.findOne(filter);
+    await upsertReviewInteraction(userId, locationId, saved.rating, saved.createdAt);
+    await setReviewActive(userId, locationId, saved.isActive);
+    const userCollection = await users();
+    await userCollection.updateOne(
+        { _id: filter.userId },
+        { $addToSet: { submittedReviews: saved._id } }
+    );
 };
 
 // Hide the review so the user can save a new version later.
@@ -86,6 +98,7 @@ export const removeReview = async (locationId, userId) => {
         userId: new ObjectId(checkId(userId, 'User id')),
         isActive: true
     }, { $set: { isActive: false, updatedAt: new Date() } });
+    await setReviewActive(userId, locationId, false);
 };
 
 export const getActiveReview = async (locationId, reviewId) => {
