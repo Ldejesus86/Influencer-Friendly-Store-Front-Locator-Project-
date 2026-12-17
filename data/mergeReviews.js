@@ -1,5 +1,5 @@
 import { ObjectId } from 'mongodb';
-import { comments, ratings, reviews, reviewLikes, users } from '../config/mongoCollections.js';
+import { comments, ratings, reviews, reviewLikes, users, locationInteractions } from '../config/mongoCollections.js';
 import { checkId } from '../helpers.js';
 import { upsertReviewInteraction, setReviewActive } from './interactionService.js';
 
@@ -29,7 +29,8 @@ const moveRating = async (collection, userId, duplicateId, survivorId) => {
 };
 
 // Call from location moderation after blocking writes to the duplicate location.
-// The location owner is responsible for merging the listing and refreshing scores.
+// Then call mergeLocationInteractions for saves/likes and refreshScores.
+// The location owner is responsible for the listing and ownership changes.
 export const mergeLocationReviews = async (duplicateId, survivorId) => {
     duplicateId = new ObjectId(checkId(duplicateId, 'Duplicate location id'));
     survivorId = new ObjectId(checkId(survivorId, 'Surviving location id'));
@@ -85,14 +86,19 @@ export const mergeLocationReviews = async (duplicateId, survivorId) => {
         await userCollection.updateOne({ _id: kept.userId }, {
             $addToSet: { submittedReviews: kept._id }
         });
-        // The review holds the overall star rating; attribute ratings stay separate.
+    }
+
+    // Read all surviving reviews so a retry also fixes an interrupted merge.
+    for (const kept of await reviewCollection.find({ locationId: survivorId }).toArray()) {
         if (kept.isActive) {
             await upsertReviewInteraction(kept.userId, survivorId, kept.rating, kept.createdAt);
         } else {
             await setReviewActive(kept.userId, survivorId, false);
         }
-        await setReviewActive(source.userId, duplicateId, false);
     }
+    await (await locationInteractions()).updateMany({
+        locationId: duplicateId, actionType: 'review'
+    }, { $set: { isActive: false } });
     // This also handles location questions and comments on moved reviews.
     await commentCollection.updateMany({ locationId: duplicateId }, {
         $set: { locationId: survivorId }
