@@ -1,8 +1,8 @@
 .rating-summary,
 .rating-form-section {
-    background-color: #ffffff;
-    border: 1px solid #dddddd;
-    border-radius: 8px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
     padding: 16px 20px;
     margin-bottom: 20px;
 }
@@ -17,7 +17,7 @@
 }
  
 .rating-form-section fieldset {
-    border: 1px solid #dddddd;
+    border: 1px solid var(--border);
     margin-bottom: 12px;
 }
  
@@ -30,12 +30,12 @@
 }
  
 .rating-error {
-    color: #a40000;
+    color: #a42a2a;
     font-weight: bold;
 }
  
 .rating-success {
-    color: #1d6b2c;
+    color: var(--accent-dark);
     font-weight: bold;
 }
  
