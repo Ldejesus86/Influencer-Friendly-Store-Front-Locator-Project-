@@ -140,20 +140,41 @@ const renderRatingPage = async (req, res, { status = 200, error = null, formValu
  
 //---------- routes ----------
  
-//public: rating summary as JSON (for the location page, map popups, etc.)
+// Public rating summary: render a page for browsers and return JSON for API clients.
 router.get('/:locationId/ratings/summary', async (req, res) => {
+    const wantsPage = req.accepts(['json', 'html']) === 'html';
+    res.vary('Accept');
     try
     {
         const locationId = checkId(req.params.locationId, 'Location id');
-        await ratingData.getLocationBasics(locationId);
+        const location = await ratingData.getLocationBasics(locationId);
         const summary = await ratingData.getLocationRatingSummary(locationId);
+
+        if(wantsPage)
+        {
+            return res.render('locationRatingSummary', {
+                title: `Ratings for ${location.name}`,
+                locationId,
+                locationName: location.name,
+                summary: buildSummaryModel(summary)
+            });
+        }
+
         return res.json(summary);
     }
     catch(e)
     {
+        if(wantsPage)
+        {
+            return res.status(errorStatus(e)).render('error', {
+                title: 'Rating summary',
+                error: errorMessage(e)
+            });
+        }
         return res.status(errorStatus(e)).json({ error: errorMessage(e) });
     }
 });
+
  
 //rating form (pre-filled with the user's existing rating) plus the current summary
 router
