@@ -8,7 +8,6 @@ import { createRatingIndexes } from './data/ratings.js';
 import { createTrendingIndexes } from './data/trendingIndexes.js';
 import { startScoreRefreshJob } from './jobs/scoreRefreshJob.js';
 import trendingPageRoutes from './routes/trendingPage.js';
-import devTrendingRoutes from './routes/devTrending.js';
 import { createUserIndexes } from './data/users.js';
 import { createReviewIndexes } from './data/reviews.js';
 import { createReviewCommentIndexes } from './data/reviewComments.js';
@@ -69,7 +68,6 @@ app.use((req, res, next) => {
 });
 
 app.use('/trending', trendingPageRoutes);
-app.use('/dev-trending', devTrendingRoutes);
 configRoutes(app); 
 
 await ensureIndexes();
