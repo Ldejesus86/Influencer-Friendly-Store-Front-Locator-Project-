@@ -109,3 +109,18 @@ export const getActiveReview = async (locationId, reviewId) => {
         isActive: true
     }, { projection: { locationId: 1 } });
 };
+
+// Existing reviews may have been written before trending was connected.
+export const syncReviewInteractions = async () => {
+    const reviewCollection = await reviews();
+    const cursor = reviewCollection.find({}, {
+        projection: { userId: 1, locationId: 1, rating: 1, createdAt: 1, isActive: 1 }
+    });
+    for await (const review of cursor) {
+        if (review.isActive) {
+            await upsertReviewInteraction(review.userId, review.locationId, review.rating, review.createdAt);
+        } else {
+            await setReviewActive(review.userId, review.locationId, false);
+        }
+    }
+};
