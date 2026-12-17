@@ -78,14 +78,13 @@ export const removeInteraction = async (userId, locationId, actionType) => {
 
 
 // Create or edit the user's one review interaction per location (editing keeps the original date).
-export const upsertReviewInteraction = async (userId, locationId, rating) => {
+export const upsertReviewInteraction = async (userId, locationId, rating, createdAt = new Date()) => {
     userId = checkId(userId, 'User id');
     locationId = checkId(locationId, 'Location id');
     if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
         throw 'Rating must be a whole number from 1 to 5';
     }
 
-    const now = new Date();
     const filter = {
         userId: new ObjectId(userId),
         locationId: new ObjectId(locationId),
@@ -93,7 +92,7 @@ export const upsertReviewInteraction = async (userId, locationId, rating) => {
     };
     const update = {
         $set: { rating: rating, isActive: true },
-        $setOnInsert: { createdAt: now, interactionDate: startOfUtcDay(now), userFlagged: false }
+        $setOnInsert: { createdAt, interactionDate: startOfUtcDay(createdAt), userFlagged: false }
     };
     await upsertInteraction(filter, update);
 };
