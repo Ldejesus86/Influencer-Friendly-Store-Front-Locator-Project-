@@ -9,7 +9,7 @@ import { createTrendingIndexes } from './data/trendingIndexes.js';
 import { startScoreRefreshJob } from './jobs/scoreRefreshJob.js';
 import trendingPageRoutes from './routes/trendingPage.js';
 import { createUserIndexes } from './data/users.js';
-import { createReviewIndexes } from './data/reviews.js';
+import { createReviewIndexes, syncReviewInteractions } from './data/reviews.js';
 import { createReviewCommentIndexes } from './data/reviewComments.js';
 import { createReviewLikeIndexes } from './data/reviewLikes.js';
 
@@ -77,6 +77,7 @@ await createReviewIndexes();
 await createReviewCommentIndexes();
 await createReviewLikeIndexes();
 await createTrendingIndexes();
+await syncReviewInteractions();
 
 app.listen(PORT, () => {
     console.log('Server is running');
